@@ -4,7 +4,7 @@
 
 Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính trừu tượng, bao đóng, kế thừa và đa hình. Cụ thể:
 
-1. Tính trừu tượng: Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
+**1. Tính trừu tượng:** Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
 
 ```c
 #include <iostream>
@@ -23,6 +23,30 @@ int main() {
   return 0;
 }
 
+```
+
+**2. Tính giấu kín :** Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
+
+```c
+#include <iostream>
+#include <string>
+using namespace std;
+
+class myClass {
+  public:
+    void setName(string x) {
+      name = x;
+    }
+  private:
+    string name;
+};
+
+int main() {
+  myClass myObj;
+  myObj.setName("John");
+
+  return 0;
+}
 ```
 
 - Học C++ trên solo learn: https://www.sololearn.com/Profile/813886
