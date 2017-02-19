@@ -1,17 +1,69 @@
-## 7 Days Challenge - C++, OOP, Socket, QT GUI
+### Day #1: 13/02
 
-### [Day #1. Kiến thức lập trình hướng đối tượng.](#)
+**4 tính chất cơ bản của lập trình hướng đối tượng:**
 
-### [Day #2. Kiến thức lập trình multithread, socket sử dụng C++.](#)
+Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính trừu tượng, bao đóng, kế thừa và đa hình. Cụ thể:
 
-### [Day #3. Lập trình 1 ứng dụng chat Client – Server sử dụng C++ GUI lib QT.](#)
+1. Tính trừu tượng: Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
 
-- Nhiều client chat với nhau thông qua 1 server
+```c
+#include <iostream>
+#include <string>
+using namespace std;
 
-- Cho phép gửi file trong khi chat (Tiến trình gửi file không làm block chương trình chat, khi nào gửi
+class Student {
+  public:
+    string name;
+};
 
-xong file thì báo lên là đã gửi). Người nhận lưu file ở thư mục mặc định.
+int main() {
+  Student myObj;
+  myObj.name = "Tuan";
+  cout << myObj.name;
+  return 0;
+}
 
-- Socket yêu cầu sử dụng cơ chế select hoặc epoll
+```
 
-- Môi trường: linux (Prefer Ubuntu 64bit)
+- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886
+
+- Đọc tài liệu về Socket
+Day #2: 14/02
+- Đọc tài liệu về multi theading
+- Dựng cấu trúc app:
+    - Server: quản lý các rooms
+    - Client joint vào room và chát trên đó
+    - Gửi file: ——
+- Viết demo 1 app multitheading
+- Học hết các bài trên sololearn
+Day #3: 15/02 
+- Hoàn thiện cấu trúc app và các tài liệu: Mô hình, module, thiết kế database
+- Tạo project git
+- code server
+- demo gửi nhận tin trên console
+    - Thực tế: Học hết sololearn và đã nhận chứng chỉ ngày 15/2
+￼
+
+
+
+Day #4: 16/02
+- Gửi file, nhận file
+- Code giao diện app
+    - Thực tế: Tìm được code chat multi client and multithread
+    - Đọc hiểu code, code lại cho đúng
+    - Xác định hướng: Code giao diện base trên đống code này: Ngày mai sẽ code giao diện!
+Day #5: 17/02
+- Code giao diện
+- Chạy demo
+    - Thực tế:
+        -  Giao diện đã kết nối thành công với server
+        - Tìm hiểu make file: Cái này có thể cho vào báo cáo.
+        - Cho vào báo cáo phần các ví dụ thread
+Day #6: 18/02
+- Test, tinh chỉnh, viết tài liệu
+    - Làm phần gửi file
+    - Kết nối với qt để chát được.
+Day #7: 19/02
+- Dự trữ
+- Test, hoàn thiện tài liệu
+Day #8: 20/02 :Submit, push code, viết tài liệu trên git.
