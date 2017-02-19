@@ -133,7 +133,7 @@ int main ()
 - Viết demo 1 app multitheading
 - Học hết các bài trên sololearn
 Day #3: 15/02 
-- Hoàn thiện cấu trúc app và các tài liệu: Mô hình, module, thiết kế database
+- Hoàn thiện cấu trúc app và các tài liệu: Mô hình, module
 - Tạo project git
 - code server
 - demo gửi nhận tin trên console
@@ -146,7 +146,7 @@ Day #4: 16/02
     - Đọc hiểu code, code lại cho đúng
     - Xác định hướng: Code giao diện base trên đống code này: Ngày mai sẽ code giao diện!
 Day #5: 17/02
-- Code giao diện
+- Code giao diện: đọc tài liệu trên http://doc.qt.io/
 - Chạy demo
     - Thực tế:
         -  Giao diện đã kết nối thành công với server
