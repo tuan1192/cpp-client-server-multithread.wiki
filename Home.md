@@ -25,7 +25,7 @@ int main() {
 
 ```
 
-**2. Tính giấu kín :** Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
+**2. Tính bao đóng :** Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
 
 ```c
 #include <iostream>
@@ -49,10 +49,82 @@ int main() {
 }
 ```
 
-- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886
+**3. Tính kế thừa:** Đặc tính này cho phép một đối tượng có thể có sẵn các đặc tính mà đối tượng khác đã có thông qua kế thừa. Điều này cho phép các đối tượng chia sẻ hay mở rộng các đặc tính sẵn có mà không phải tiến hành định nghĩa lại. Xem ví dụ dưới đây:
 
-- Đọc tài liệu về Socket
-Day #2: 14/02
+```c
+#include <iostream>
+using namespace std;
+
+class Mother
+{
+ public:
+  Mother() {};
+  void sayHi() {
+   cout << "Hi";
+  }
+};
+
+class Daughter: public Mother
+{
+ public:
+  Daughter() {};
+};
+
+int main() {
+  Daughter d;
+  d.sayHi();
+}
+//Outputs "Hi"
+```
+
+**4. Tính đa hình:** Từ **polymorphism** trong tiếng Anh là "having many forms", dịch là "có nhiều hình thức".
+Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, có liên quan đến tính thừa kế.
+
+Đơn giản, đa hình có nghĩa là một chức năng có thể có một số cách thực hiện khác nhau. Thí dụ khi định nghĩa hai đối tượng “hinh_vuong” và “hinh_tron” thì có một phương thức chung là “chu_vi”. Khi gọi phương thức này thì nếu đối tượng là “hinh_vuong” nó sẽ tính theo công thức khác với khi đối tượng là “hinh_tron”.
+
+**- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886**
+
+### Day #2: Socket và multi theading
+
+Đa luồng (Multithreading) là một form chuyên dụng của đa nhiệm (multitasking) và một đa nhiệm là tính năng cho phép máy tính của bạn chạy hai hoặc nhiều chương trình đồng thời. Nói chung, có hai kiểu đa nhiệm là: process-based và thread-based tương ứng: dựa trên tiến trình và dựa trên luồng.
+
+Nguồn: [Vietjack - Đa luồng trong C++](http://vietjack.com/cplusplus/da_luong_multithread_trong_cplusplus.jsp)
+Ví dụ:
+
+```c
+#include <iostream>
+#include <cstdlib>
+#include <pthread.h>
+
+using namespace std;
+
+#define SO_THREAD     4
+
+void *InLoiChao(void *threadid)
+{
+   
+   cout << "Hello World! Thread ID la " << threadid << endl;
+   pthread_exit(NULL);
+}
+
+int main ()
+{
+   pthread_t threads[SO_THREAD];
+   int rc;
+   int i;
+   for( i=0; i < SO_THREAD; i++ ){
+      cout << "\nmain() : dang tao thread! " << i << endl;
+      rc = pthread_create(&threads[i], NULL, 
+                          InLoiChao, (int *)i);
+      if (rc){
+         cout << "\nError: Khong the tao thread!" << rc << endl;
+         exit(-1);
+      }
+   }
+   pthread_exit(NULL);
+}
+
+```
 - Đọc tài liệu về multi theading
 - Dựng cấu trúc app:
     - Server: quản lý các rooms
@@ -66,9 +138,6 @@ Day #3: 15/02
 - code server
 - demo gửi nhận tin trên console
     - Thực tế: Học hết sololearn và đã nhận chứng chỉ ngày 15/2
-￼
-
-
 
 Day #4: 16/02
 - Gửi file, nhận file
