@@ -1,3 +1,5 @@
+## 7 Days Challenge - Learn C++, OOP, Socket-Client, MultiThreading, QT GUI lib
+
 ### Day #1: 13/02
 
 **4 tính chất cơ bản của lập trình hướng đối tượng:**
