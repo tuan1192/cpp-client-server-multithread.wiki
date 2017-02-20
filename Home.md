@@ -90,7 +90,9 @@ Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, 
 
 Ví dụ: Chúng ta đang code một game, có các loại quân địch (enemies) : monsters, ninjas, etc. Tất cả các enemies đều có một chức năng (function) chung: **attack** (tấn công). Tuy nhiên mỗi loại kẻ địch tấn công một kiểu khách nhau. Trong vị dụ này, đa hình **(polymorphism)** cho phép gọi function attack() trên nhiều đối tượng khác nhau, kết quả của việc gọi function này cũng khác nhau. 
 
-Đầu tiên, tạo Enemy class.
+*Đầu tiên, tạo Enemy class.*
+
+Our Enemy class has a public method called setAttackPower, which sets the protected attackPower member variable.
 
 ```c
 class Enemy {
