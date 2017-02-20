@@ -1,6 +1,6 @@
 ## 7 Days Challenge - Learn C++, OOP, Socket-Client, MultiThreading, QT GUI lib
 
-### Day #1: 13/02
+### Day #1: Kiến thức lập trình hướng đối tượng.
 
 **4 tính chất cơ bản của lập trình hướng đối tượng:**
 
@@ -85,6 +85,8 @@ Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, 
 Đơn giản, đa hình có nghĩa là một chức năng có thể có một số cách thực hiện khác nhau. Thí dụ khi định nghĩa hai đối tượng “hinh_vuong” và “hinh_tron” thì có một phương thức chung là “chu_vi”. Khi gọi phương thức này thì nếu đối tượng là “hinh_vuong” nó sẽ tính theo công thức khác với khi đối tượng là “hinh_tron”.
 
 **- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886**
+
+**- Học C++ trên Tutorial Point: [Tiếng anh](https://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm) [Tiếng Việt](http://vietjack.com/cplusplus/lop_va_doi_tuong_trong_cplusplus.jsp)**
 
 ### Day #2: Socket và multi theading
 
