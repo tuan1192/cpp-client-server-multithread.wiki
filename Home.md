@@ -92,7 +92,7 @@ Ví dụ: Chúng ta đang code một game, có các loại quân địch (enemie
 
 *Đầu tiên, tạo Enemy class.*
 
-Our Enemy class has a public method called setAttackPower, which sets the protected attackPower member variable.
+Class Enemy có phương thức public setAttackPower, với biến integer protected attackPower.
 
 ```c
 class Enemy {
@@ -105,7 +105,47 @@ class Enemy {
 };
 ```
 
+*Tiếp theo, tạo 2 loại enemies khác là: **Ninjas** và **Monsters***
 
+Ở đây, phương thức **attack** được thực hiện khác nhau ở 2 class con.
+
+```c
+class Ninja: public Enemy {
+ public:
+  void attack() {
+   cout << "Ninja! - "<<attackPower<<endl;
+  }
+};
+
+class Monster: public Enemy {
+ public:
+  void attack() {
+   cout << "Monster! - "<<attackPower<<endl;
+  }
+};
+```
+
+*Chạy thử trong main ()*
+
+```c
+int main() {
+  Ninja n;
+  Monster m;
+  Enemy *e1 = &n;
+  Enemy *e2 = &m;
+
+ e1->setAttackPower(20);
+ e2->setAttackPower(80);
+
+ n.attack();
+ m.attack();
+}
+
+/* Output:
+Ninja! - 20
+Monster! - 80
+*/
+```
 
 **- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886**
 
