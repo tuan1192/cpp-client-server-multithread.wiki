@@ -1,4 +1,4 @@
-## 7 Days Challenge - Learn C++, OOP, Socket-Client, MultiThreading, QT GUI lib
+## 7 Days Challenge - Learn C++, OOP, Socket-Client, MultiThreading, QT GUI library
 
 ### Day #1: Kiến thức lập trình hướng đối tượng.
 
@@ -87,6 +87,23 @@ int main() {
 Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, có liên quan đến tính thừa kế.
 
 Đơn giản, đa hình có nghĩa là một chức năng có thể có một số cách thực hiện khác nhau. Thí dụ khi định nghĩa hai đối tượng “hinh_vuong” và “hinh_tron” thì có một phương thức chung là “chu_vi”. Khi gọi phương thức này thì nếu đối tượng là “hinh_vuong” nó sẽ tính theo công thức khác với khi đối tượng là “hinh_tron”.
+
+Ví dụ: Chúng ta đang code một game, có các loại quân địch (enemies) : monsters, ninjas, etc. Tất cả các enemies đều có một chức năng (function) chung: **attack** (tấn công). Tuy nhiên mỗi loại kẻ địch tấn công một kiểu khách nhau. Trong vị dụ này, đa hình **(polymorphism)** cho phép gọi function attack() trên nhiều đối tượng khác nhau, kết quả của việc gọi function này cũng khác nhau. 
+
+Đầu tiên, tạo Enemy class.
+
+```c
+class Enemy {
+ protected: 
+  int attackPower;
+ public:
+  void setAttackPower(int a){
+   attackPower = a;
+  }
+};
+```
+
+
 
 **- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886**
 
