@@ -105,7 +105,7 @@ class Enemy {
 };
 ```
 
-*Tiếp theo, tạo 2 loại enemies khác là: **Ninjas** và **Monsters***
+*Tiếp theo, tạo 2 loại enemies khác là:* **Ninjas** và **Monsters**
 
 Ở đây, phương thức **attack** được thực hiện khác nhau ở 2 class con.
 
@@ -149,7 +149,7 @@ Monster! - 80
 
 **- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886**
 
-**- Học C++ trên Tutorial Point: [Tiếng anh](https://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm) [Tiếng Việt](http://vietjack.com/cplusplus/lop_va_doi_tuong_trong_cplusplus.jsp)**
+**- Học C++ trên Tutorial Point: [Tiếng anh](https://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm) hoặc [Tiếng Việt](http://vietjack.com/cplusplus/lop_va_doi_tuong_trong_cplusplus.jsp)**
 
 
 ***
