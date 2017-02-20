@@ -6,7 +6,7 @@
 
 Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính trừu tượng, bao đóng, kế thừa và đa hình. Cụ thể:
 
-**1. Tính trừu tượng:** Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
+**1.1. Tính trừu tượng:** Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
 
 ```c
 #include <iostream>
@@ -27,7 +27,7 @@ int main() {
 
 ```
 
-**2. Tính bao đóng :** Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
+**1.2. Tính bao đóng :** Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
 
 ```c
 #include <iostream>
