@@ -6,7 +6,9 @@
 
 Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính trừu tượng, bao đóng, kế thừa và đa hình. Cụ thể:
 
-**1.1. Tính trừu tượng:** Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
+**1.1. Tính trừu tượng:** 
+
+Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
 
 ```c
 #include <iostream>
@@ -27,7 +29,9 @@ int main() {
 
 ```
 
-**1.2. Tính bao đóng :** Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
+**1.2. Tính bao đóng :** 
+
+Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
 
 ```c
 #include <iostream>
@@ -51,7 +55,9 @@ int main() {
 }
 ```
 
-**3. Tính kế thừa:** Đặc tính này cho phép một đối tượng có thể có sẵn các đặc tính mà đối tượng khác đã có thông qua kế thừa. Điều này cho phép các đối tượng chia sẻ hay mở rộng các đặc tính sẵn có mà không phải tiến hành định nghĩa lại. Xem ví dụ dưới đây:
+**1.3. Tính kế thừa:** 
+
+Đặc tính này cho phép một đối tượng có thể có sẵn các đặc tính mà đối tượng khác đã có thông qua kế thừa. Điều này cho phép các đối tượng chia sẻ hay mở rộng các đặc tính sẵn có mà không phải tiến hành định nghĩa lại. Xem ví dụ dưới đây:
 
 ```c
 #include <iostream>
@@ -79,7 +85,7 @@ int main() {
 //Outputs "Hi"
 ```
 
-**4. Tính đa hình:** Từ **polymorphism** trong tiếng Anh là "having many forms", dịch là "có nhiều hình thức".
+**1.4. Tính đa hình:** Từ **polymorphism** trong tiếng Anh là "having many forms", dịch là "có nhiều hình thức".
 Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, có liên quan đến tính thừa kế.
 
 Đơn giản, đa hình có nghĩa là một chức năng có thể có một số cách thực hiện khác nhau. Thí dụ khi định nghĩa hai đối tượng “hinh_vuong” và “hinh_tron” thì có một phương thức chung là “chu_vi”. Khi gọi phương thức này thì nếu đối tượng là “hinh_vuong” nó sẽ tính theo công thức khác với khi đối tượng là “hinh_tron”.
@@ -136,6 +142,7 @@ int main ()
     - Gửi file: ——
 - Viết demo 1 app multitheading
 - Học hết các bài trên sololearn
+
 Day #3: 15/02 
 - Hoàn thiện cấu trúc app và các tài liệu: Mô hình, module
 - Tạo project git
