@@ -2,8 +2,6 @@
 
 ### Day #1: Kiến thức lập trình hướng đối tượng.
 
-**4 tính chất cơ bản của lập trình hướng đối tượng:**
-
 Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính trừu tượng, bao đóng, kế thừa và đa hình. Cụ thể:
 
 **1.1. Tính trừu tượng:** 
@@ -93,6 +91,10 @@ Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, 
 **- Học C++ trên solo learn: https://www.sololearn.com/Profile/813886**
 
 **- Học C++ trên Tutorial Point: [Tiếng anh](https://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm) [Tiếng Việt](http://vietjack.com/cplusplus/lop_va_doi_tuong_trong_cplusplus.jsp)**
+
+
+***
+
 
 ### Day #2: Socket và multi theading
 
