@@ -147,6 +147,7 @@ Day #4: 16/02
     - Thực tế: Tìm được code chat multi client and multithread
     - Đọc hiểu code, code lại cho đúng
     - Xác định hướng: Code giao diện base trên đống code này: Ngày mai sẽ code giao diện!
+
 Day #5: 17/02
 - Code giao diện: đọc tài liệu trên http://doc.qt.io/
 - Chạy demo
@@ -154,10 +155,12 @@ Day #5: 17/02
         -  Giao diện đã kết nối thành công với server
         - Tìm hiểu make file: Cái này có thể cho vào báo cáo.
         - Cho vào báo cáo phần các ví dụ thread
+
 Day #6: 18/02
 - Test, tinh chỉnh, viết tài liệu
     - Làm phần gửi file
     - Kết nối với qt để chát được.
+
 Day #7: 19/02
 - Dự trữ
 - Test, hoàn thiện tài liệu
