@@ -155,7 +155,7 @@ Monster! - 80
 ***
 
 
-### Day #2: Socket và multi theading
+### Day #2: Socket và multithreading
 
 Đa luồng (Multithreading) là một form chuyên dụng của đa nhiệm (multitasking) và một đa nhiệm là tính năng cho phép máy tính của bạn chạy hai hoặc nhiều chương trình đồng thời. Nói chung, có hai kiểu đa nhiệm là: process-based và thread-based tương ứng: dựa trên tiến trình và dựa trên luồng.
 
@@ -196,7 +196,7 @@ int main ()
 }
 
 ```
-- Đọc tài liệu về multi theading
+- Đọc tài liệu về multithreading
 - Dựng cấu trúc app:
     - Server: quản lý các rooms
     - Client joint vào room và chát trên đó
