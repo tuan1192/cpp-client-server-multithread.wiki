@@ -165,13 +165,13 @@ Phần này chúng ta sẽ nói về multithreading trên linux qua **pthread**.
 
 Dựa theo chức năng mà các API của pthread được chia làm 4 loại:
 
-– Thread management: Là các hàm sử dụng để tạo, hủy, detached, join thread cũng như set/get các thuộc tính của thread nữa.
+**– Thread management:** Là các hàm sử dụng để tạo, hủy, detached, join thread cũng như set/get các thuộc tính của thread nữa.
 
-– Mutexes: Là các hàm sử dụng để tạo, hủy, unlocking, locking mutex (“mutual exclusion” : vùng tranh chấp), cũng như set/get các thuộc tính của mutex.
+**– Mutexes:** Là các hàm sử dụng để tạo, hủy, unlocking, locking mutex (“mutual exclusion” : vùng tranh chấp), cũng như set/get các thuộc tính của mutex.
 
-– Condition variables: Là các hàm để tạo, hủy, đợi hoặc phát tín hiệu dựa trên giá trị của một biến cụ thể.
+**– Condition variables:** Là các hàm để tạo, hủy, đợi hoặc phát tín hiệu dựa trên giá trị của một biến cụ thể.
 
-– Synchronization: Là các hàm dùng để quản lý việc read/write lock và barriers.
+**– Synchronization:** Là các hàm dùng để quản lý việc read/write lock và barriers.
 Nhưng hàm thuộc cùng 1 loại API ở trên sẽ có tên tương tự nhau.
 
 Ví dụ: pthread_create_xXX, pthread_join; pthread_mutex_XXX, pthread_cond_XXX etc
