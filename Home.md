@@ -180,7 +180,7 @@ Ví dụ: pthread_create_xXX, pthread_join; pthread_mutex_XXX, pthread_cond_XXX 
 
 ###**2.2. Cách tạo thread**
 
-Để tạo thread sử dụng pthread, rất đơn giản, ta gọi hàm pthread_create ở bất kì đâu ta muốn gọi.
+Để tạo `thread` sử dụng **`pthread`**, rất đơn giản, ta gọi hàm `pthread_create` ở bất kì đâu ta muốn gọi.
 
 Ví dụ nguyên mẫu: [Nguồn: POSIX Programmer's Manual ](https://computing.llnl.gov/tutorials/pthreads/man/pthread_create.txt)
 
@@ -243,10 +243,126 @@ int main ()
          exit(-1);
       }
    }
+   // Stop thread
    pthread_exit(NULL);
 }
 
 ```
+
+Ở đây, chúng ta có thể dừng `thread` bằng `pthread_exit(NULL);`
+
+###**2.3. Cơ chế trao đổi dữ liệu và đồng bộ**
+
+Hiểu đơn giản là giống như, mỗi người thực hiên một việc, nhưng nó có liên quan đến nhau. Người này thực hiện đến một số bước cần kết quả của người kia. Cần gọi điện, hay gửi mail hay gì đó để báo cho nhau biết.
+**Thread** cũng như thế, cái trao đổi ở đây là dữ liệu.
+
+####**2.3.1. Mutex là gì?**
+
+Mutex - Mutual Exclusion: (tiếng việt là: Loại trừ lẫn nhau) Trong môn hệ điều hành thì thuật ngữ này chỉ một kỹ thuật tránh `Deadlock`. (Mutual Exclusion đảm bảo với mỗi tài nguyên, chỉ có một process sử dụng tại một thời điểm.)
+
+Tương tự, `Mutex` trong `Multithreading` được sử dụng khi có nhiều thread cùng ghi vào một vùng địa chỉ. Dưới đây là các hàm mà `pthread` cung cấp để sử dụng `mutex`.
+
+####**2.3.2. Tạo, hủy mutex**
+
+*Hàm tạo:*
+
+```c
+int pthread_mutex_init(pthread_mutex_t *restrict mutex,
+    const pthread_mutexattr_t *restrict attr);
+```
+
+Ta thấy tham số ở đây là địa chỉ biến ta sử dụng làm `mutex` và `attr`. Nếu `attr` là `NULL` thì `mutex` sẽ được khởi tạo với thuộc tính mặc định.
+
+Ví dụ hàm khởi tạo `InitMutex()` trong ứng dụng:
+
+```c
+int MyThread::InitMutex() {
+ 
+  if(pthread_mutex_init(&MyThread::mutex, NULL) < 0) {
+    cerr << "Error while initializing mutex" << endl;
+    return -1;
+  }
+  else {
+    cout << "Mutex initialized." << endl;
+    cout << "Waiting for client..." << endl;
+    return 0;
+  }
+}
+```
+
+*Hàm hủy:*
+
+```c
+int pthread_mutex_destroy(pthread_mutex_t *mutex);
+```
+
+Tham số là địa chỉ của 1 biến mutex mà ta đã init trước đó.
+
+####**2.3.2. Sử dụng mutex**
+
+*Hàm lock:*
+
+```c
+int pthread_mutex_lock(pthread_mutex_t *mutex);
+```
+
+Hàm sẽ lock mutex được truyền trong tham số `pthread_mutex_t *mutex`. Nếu mutex nó định lock đang ở trạng thái bị lock rồi thì nó sẽ đợi đến khi mutex này được gỡ lock.
+
+*Hàm unlock:*
+
+```c
+int pthread_mutex_unlock(pthread_mutex_t *mutex);
+```
+
+Hàm này thực hiện gỡ lock cho một mutex mà nó đã lock. Nếu có thread nào đang bị block vì cố gắng lock mutex này, thì một trong số đó sẽ có quyền lock mutex đó.
+
+Ta thấy rằng, hàm lock ở trên sẽ block nếu như mutex đang ở trạng thái lock. Nếu ta không muốn bị block mà muốn chuyển qua xử lý tiếp theo thì sao?
+
+Hàm dưới đây là giải pháp.
+
+*Hàm trylock:*
+
+```c
+int pthread_mutex_trylock(pthread_mutex_t *mutex);
+```
+
+Hàm này có nhiệm vụ chính giống hàm Lock nhưng chỉ khác 1 điểm là nếu mutex đó đang bị lock thì nó sẽ trả về ngay mà không đợi đến khi mutex đó được unlock nữa.
+
+*Ví dụ thực tế trong Ứng dụng chat MultiThreading:*
+
+```c
+/*
+    LockMutex():
+		Blocks until mutex becomes available
+*/
+int MyThread::LockMutex(const char *identifier) {
+  cout << identifier << " is trying to acquire the lock..." << endl;
+  if(pthread_mutex_lock(&MyThread::mutex) == 0) {
+    cout << identifier << " acquired the lock!" << endl;
+    return 0;
+  }
+  else {
+   cerr << "Error while " << identifier << " was trying to acquire the lock" << endl;
+   return -1;
+  }
+}
+/*
+    UnlockMutex():
+*/
+int MyThread::UnlockMutex(const char *identifier) {
+  cout << identifier << " is trying to release the lock..." << endl;
+  if(pthread_mutex_unlock(&MyThread::mutex) == 0) {
+    cout << identifier << " released the lock!" << endl;
+    return 0;
+  }
+  else {
+   cerr << "Error while " << identifier << " was trying to release the lock" << endl;
+   return -1;
+  }
+}
+```
+
+
 - Đọc tài liệu về multithreading
 - Dựng cấu trúc app:
     - Server: quản lý các rooms
