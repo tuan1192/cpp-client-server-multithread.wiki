@@ -443,7 +443,7 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 	
 	Trong đó:
 	
-	- `sockfd` là socket file descriptor.
+	- `sockfd` là socket file descriptor, kiểu `int`, là kết quả trả về từ hàm `socket()`
 	
 	- `serv_addr` là struct sockaddr chứa port và IP address đích 
 
@@ -451,31 +451,79 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 
 1. Gửi và nhận dữ liệu: Có một số cách khác nhau, đơn giản nhất là sử dụng các hàm `read()` và `write()` 
 
+	```c
+	int read(int sockfd, const void *buf, int len);
+	int write(int sockfd, const void *buf, int len);
+	```
+
+	```c
+	int send(int sockfd, const void *msg, int len, int flags);
+	int recv(int sockfd, void *buf, int len, unsigned int flags);
+	```
+
 1. Đóng kết nối bằng hàm `close()`
+
+	```c
+	close(int sockfd);
+	```
 
 **- Các bước thiết lập một socket phía server gồm:**
 
 1. Tạo một socket bằng hàm `socket()`
 
+	Trong đó:
+
+	– `domain (af)`: họ địa chỉ, thường sử dụng là AF_INET: Internet address
+	
+	– `type` : Kiểu socket (`SOCK_STREAM`, `SOCK_DGRAM`)
+	
+	– `protocol` : giao thức được dùng, default = 0
+
+
 1. Gắn `(bind)` socket đến địa chỉ của `server` sử dụng hàm `bind()`. Đối với server trên internet địa chỉ bao gồm địa chỉ ip của máy host + số hiệu cổng dịch vụ (port number)
 
+	```c
+	int bind(int sockfd, struct sockaddr *my_addr, int addrlen);
+	```
+
+	Trong đó:
+
+	– `sockfd`: là socket file descriptor trả về từ hàm socket
+	
+	– `my_addr` : một con trỏ tới `struct sockaddr` (chứa: address, port and IP address ...)
+	
+	– `addrlen` = `sizeof(struct sockaddr)`.
+
 1. Lắng nghe (listen) các kết nối đến từ clients sử dụng hàm `listen()`
+	
+	```c
+	int listen(int sockfd, int backlog);
+	```
+	
+	Trong đó:
+	
+	- `sockfd` là socket file descriptor.
+	
+	- `backlog` là số kết nối cho phép của hàng đợi. Các yêu cầu connect của đối tác sẽ được lưu trong `queue` cho tới khi được accept
 
 1. Chấp nhận các kết nối sử dụng hàm `accept()`. Hàm này sẽ dừng (block) cho đến khi nhận được một client kết nối đến.
 
-1. Gửi và nhận dữ liệu với `client (hàm read(), write())`
+	```c
+	int accept(int sockfd, void *addr, int *addrlen);
+	```
 
-1. Đóng kết nối bằng hàm `close()`
+	Trong đó:
+	
+	- `sockfd` là socket file descriptor.
+	
+	- `addr` là pointer trỏ tới `sockaddr_in`. Xác định ai kết nối tới, kết nối từ port nào. 
 
-Dưới đây là chương trình minh họa lập trình socket TCP sử dụng socket api và pure C. Mã nguồn tham khảo gồm 2 chương trình:
-server.c
-client.c
-Biên dịch và chạy 2 chương trình này (trên cùng một máy local host, hoặc 2 máy riêng biệt kết nối mạng)
+	- `addrlen` là biến `int` = `sizeof(struct sockaddr_in)`
 
-- Với server:  server portnumber
-- Với client:  client server_address portnumber
+1. Gửi và nhận dữ liệu với `client (hàm read(), write())`, tương tự như ở client.
 
-Client kết nối và gửi một thông điệp đến server, server nhận và trả lời.
+1. Đóng kết nối bằng hàm `close()` tương tự như ở client.
+
 
 Phần tiếp theo giải thích chi tiết mã nguồn
 - Đọc tài liệu về multithreading
