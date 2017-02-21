@@ -369,55 +369,79 @@ int MyThread::UnlockMutex(const char *identifier) {
 
 ###**3.1. Mô hình client/server**
 
-- Là mô hình phổ biến cho giao tiếp giữa 2 tiến trình/2 máy, trong đó, tiến trình client kết nối đến tiến trình server để yêu cầu trao đổi dữ liệu.
+####**3.1.1. Giới thiệu
+
+**`Client - Server`** Là mô hình phổ biến cho giao tiếp giữa 2 tiến trình/2 máy, trong đó, tiến trình client kết nối đến tiến trình server để yêu cầu trao đổi dữ liệu.
 
 - Client cần biết về sự tồn tại và địa chỉ của tiến trình server, nhưng server không cần biết về sự tồn tại và địa chỉ của client cho đến khi kết nối được thiết lập.
 
 - Mỗi khi kết nối được thiết lập, cả 2 bên đều có thể trao đổi (gửi và nhận dữ liệu).
 
-- Để thiết lập một kết nối cho cả 2 phía, cần xây dựng một socket. Có thể hiểu socket như một điểm đầu cuối của kênh kết nối giữa 2 tiến trình. (Giống như là thực hiện một kết nối giữa 2 người trong một cuộc gọi điện thoại)
+- Để thiết lập một kết nối cho cả 2 phía, cần xây dựng một **`socket`**. Có thể hiểu socket như một điểm đầu cuối của kênh kết nối giữa 2 tiến trình. (Giống như là thực hiện một kết nối giữa 2 người trong một cuộc gọi điện thoại)
 
-- Các hệ thống (linux, windows) đều cung cấp các hàm hệ thống để thực hiện thiết lập một socket.
+- Các hệ thống (linux, windows) đều cung cấp các hàm hệ thống để thực hiện thiết lập một **`socket`**.
+
+####**3.1.2. Các khái niệm trong Socket
+
+Dưới đây là các khái niêm then chốt (key concepts):
+
+**a. Socket là gì?**
+
+*- Socket* là một cổng logic mà một chương trình sử dụng để kết nối với một chương trình khác chạy trên một máy tính khác trên Internet. Chương trình mạng có thể sử dụng nhiều `Socket` cùng một lúc, nhờ đó nhiều chương trình có thể sử dụng Internet cùng một lúc. Chi tiết về các loại `socket` ở phần tiếp theo.
+
+**b.Port là gì ?**
+
+*– Port* xác định duy nhất một quá trình (process) trên một máy trong mạng. Hay nói cách khác là cách mà phân biệt giữa các ứng dụng.
+
+VD: Khi máy bạn chạy nhiều ứng dụng mạng như Yahoo,Firefox, game online… .Ví dụ chương Yahoo sử dụng ( port 5150 hay 5050)  thì khi ai đó gửi tin nhắn đến cho bạn, lúc tin nhắn đến máy bạn nó sẽ dựa vào port để nhận biết đó là chương trình Yahoo ( port 5150) chứ ko pải là chương trình khác. Sau đó thông tin sẽ đc xử lý và hiễn thị tin nhắn lên.
+
+*– Một TCP/IP Socket* gồm một địa chỉ IP kết hợp với một port, giúp xác định duy nhất một tiến trình (process ) trên mạng. Hay nói cách khác Luồng thông tin trên mạng dựa vào IP là để xác định máy một máy trên mạng còn port xác định 1 tiến trình trên 1 máy.
+
+**c.Ứng dụng Client – Server là gì?**
+
+– Trước tới giờ, các bạn lập trình với mục đích là tạo ra được một ứng dụng. Nhưng ứng dụng đó chỉ hoạt động độc lập 1 mình riêng lẽ. Mục tiêu lập trình mạng sẽ đưa ra những ứng dụng dạng Client – Server. Tức là sẽ có 2 loại ứng dụng chính đó là Client và Server.
+
+– Quy trình hoạt động của ứng dụng Server – Client như sau: Server có nhiệm vụ của là lắng nghe, chờ đợi kết nối từ Client trên địa chỉ IP của mình với PORT được quy định sẵn. Khi client gởi dữ liệu tới Server thì nó phải giải quyết một công việc là nhận dữ liệu đó -> xử lý -> trả kết quả lại cho Client.
+
+– Client là ứng dụng được phục vụ, nó chỉ gởi truy vấn và chờ đợi kết quả từ Server
 
 ###**3.2. Các loại socket**
 
-Có 2 loại socket được sử dụng rộng rãi là: stream sockets và datagram sockets.
+Có 2 loại socket được sử dụng rộng rãi là: **`stream sockets`** và **`datagram sockets`**.
 
-- Stream sockets: Dựa trên giao thức TCP (Tranmission Control Protocol), là giao thức hướng luồng (stream oriented). Việc truyền dữ liệu chỉ thực hiện giữa 2 tiến trình đã thiết lập kết nối. Giao thức này đảm bảo dữ liệu được truyền đến nơi nhận một cách đáng tin cậy, đúng thứ tự nhờ vào cơ chế quản lý luồng lưu thông trên mạng và cơ chế chống tắc nghẽn.
+**- Stream sockets:** Dựa trên giao thức TCP (Tranmission Control Protocol), là giao thức hướng luồng (stream oriented). Việc truyền dữ liệu chỉ thực hiện giữa 2 tiến trình đã thiết lập kết nối. Giao thức này đảm bảo dữ liệu được truyền đến nơi nhận một cách đáng tin cậy, đúng thứ tự nhờ vào cơ chế quản lý luồng lưu thông trên mạng và cơ chế chống tắc nghẽn.
 
-- Datagram sockets: Dựa trên giao thức UDP (User Datagram Protocol), là giao thức hướng thông điệp (message oriented). Việc truyền dữ liệu không yêu cầu có sự thiết lập kết nối giữa tiến quá trình. Ngược lại với giao thức TCP thì dữ liệu được truyền theo giao thức UDP không được tin cậy, có thế không đúng trình tự và lặp lại. Tuy nhiên vì nó không yêu cầu thiết lập kết nối không phải có những cơ chế phức tạp nên tốc độ nhanh…ứng dụng cho các ứng dụng truyền dữ liệu nhanh như chat, game…..
+**- Datagram sockets:** Dựa trên giao thức UDP (User Datagram Protocol), là giao thức hướng thông điệp (message oriented). Việc truyền dữ liệu không yêu cầu có sự thiết lập kết nối giữa tiến quá trình. Ngược lại với giao thức TCP thì dữ liệu được truyền theo giao thức UDP không được tin cậy, có thế không đúng trình tự và lặp lại. Tuy nhiên vì nó không yêu cầu thiết lập kết nối không phải có những cơ chế phức tạp nên tốc độ nhanh, ứng dụng cho các ứng dụng truyền dữ liệu nhanh như chat, game…..
 
-###**3.3. Minh họa lập trình socket** 
-
-Bài viết này minh họa lập trình socket trên linux sử dụng trực tiếp các hàm socket api bằng ngôn ngữ C.
+###**3.3. Lập trình Socket trên C++** 
 
 Mô hình lập trình socket TCP giữa 2 tiến trình client và server như sau:
 
-- Các bước thiết lập một socket phía client gồm:
+![](https://sites.google.com/site/embedded247/_/rsrc/1346224832484/npcourse/lap-trinh-c-socket/sockttcp.jpg)
 
-+ Tạo một socket bằng hàm socket()
+**- Các bước thiết lập một socket phía client gồm:**
 
-+ Kết nối socket đến địa chỉ của server bằng hàm connect()
+1. Tạo một socket bằng hàm `socket()`
 
-+ Gửi và nhận dữ liệu: Có một số cách khác nhau, đơn giản nhất là sử dụng các hàm read() và write() 
+1. Kết nối socket đến địa chỉ của server bằng hàm `connect()`
 
-+ Đóng kết nối bằng hàm close()
+1. Gửi và nhận dữ liệu: Có một số cách khác nhau, đơn giản nhất là sử dụng các hàm `read()` và `write()` 
 
-- Các bước thiết lập một socket phía server gồm:
+1. Đóng kết nối bằng hàm `close()`
 
-+ Tạo một socket bằng hàm socket()
+**- Các bước thiết lập một socket phía server gồm:**
 
-+ Gắn (bind) socket đến địa chỉ của server sử dụng hàm bind(). 
++ Tạo một socket bằng hàm `socket()`
 
-Đối với server trên internet địa chỉ bao gồm địa chỉ ip của máy host + số hiệu cổng dịch vụ (port number)
++ Gắn `(bind)` `socket` đến địa chỉ của `server` sử dụng hàm `bind()`. Đối với server trên internet địa chỉ bao gồm địa chỉ ip của máy host + số hiệu cổng dịch vụ (port number)
 
-+ Lắng nghe (listen) các kết nối đến từ clients sử dụng hàm listen()
++ Lắng nghe (listen) các kết nối đến từ clients sử dụng hàm `listen()`
 
-+ Chấp nhận các kết nối sử dụng hàm accept(). Hàm này sẽ dừng (block) cho đến khi nhận được một client kết nối đến.
++ Chấp nhận các kết nối sử dụng hàm `accept()`. Hàm này sẽ dừng (block) cho đến khi nhận được một client kết nối đến.
 
-+ Gửi và nhận dữ liệu với client (hàm read(), write())
++ Gửi và nhận dữ liệu với `client (hàm read(), write())`
 
-+ Đóng kết nối bằng hàm close()
++ Đóng kết nối bằng hàm `close()`
 
 Dưới đây là chương trình minh họa lập trình socket TCP sử dụng socket api và pure C. Mã nguồn tham khảo gồm 2 chương trình:
 server.c
