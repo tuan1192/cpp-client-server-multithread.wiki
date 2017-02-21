@@ -1,7 +1,6 @@
 Nguồn tiếnh Anh: http://amsekharkernel.blogspot.com/2013/05/what-is-epoll-epoll-vs-select-call-and.html 
 
 ## EPOLL là gì? Epoll vs Poll vs Select?
------------
 
 Ngày này  trong thế giới internet, như số lượng người dùng đang gia tăng từng ngày và để hỗ trợ lượng người sử dụng khổng lồ này, cần có các máy chủ HTTP hiệu quả hơn.
 
@@ -13,14 +12,12 @@ Trong máy chủ hướng sự kiện quan trọng là các máy chủ tập tru
 
 
 ##**EPOLL là gì?**
------------
 
 epoll - I/O event notification facility
 
 Các cơ chế sự kiện Epoll được thiết kế để mở rộng quy mô với số lượng lớn kết nối. (Lớn hơn Select và poll)
 
 ##**Select Vs poll Vs Epoll**
------------
 
 Một trong những vấn đề với `select` và `poll` là trong một lời gọi chúng phải thông báo cho kernel của tất cả các sự kiện liên quan, bao gồm các sự kiện mới. 
 
