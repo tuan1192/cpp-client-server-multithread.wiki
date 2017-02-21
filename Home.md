@@ -182,7 +182,7 @@ Ví dụ: pthread_create_xXX, pthread_join; pthread_mutex_XXX, pthread_cond_XXX 
 
 Để tạo thread sử dụng pthread, rất đơn giản, ta gọi hàm pthread_create ở bất kì đâu ta muốn gọi.
 
-Ví dụ:
+Ví dụ nguyên mẫu: [Nguồn: POSIX Programmer's Manual ](https://computing.llnl.gov/tutorials/pthreads/man/pthread_create.txt)
 
 ```c
 #include <pthread.h>
@@ -194,9 +194,22 @@ Ví dụ:
 
 Phân tích: 
 
+`p_thread_t thread` : Một giá trị được sử dụng như một định danh cho *thread* mới được tạo ra, nó sẽ được hàm này trả về, chúng ta không cần tạo trước giá trị, ta chỉ cần truyển *con trỏ* của một biến kiểu `p_thread_t` là đủ. Giá trị của biến truyển vào sẽ được thay đổi bên trong hàm tạo. Từ sau đó, ta sẽ sử dụng nó cho các hàm khác với thread nếu cần.
 
-*Chú ý*: Thread sẽ được chạy ngay sau khi kết thúc hàm tạo, không chờ 
+`p_thread_attr_t attr` : Một giá trị được sử dụng để thiết lập một số thuộc tính của thread mới được tạo. Tuy nhiên, nếu không có yêu cầu gì đặc biệt. Ta cứ sử dụng một con trỏ `NULL` để truyển vào, khi đó *thread* mới được tạo sẽ có các thuộc tính mặc định và chạy được.
 
+**`void (start_routine)(void*)`** : Hàm xử lý. Đây chính là hàm được chạy trong *thread* ta sẽ tạo. Hàm này được chạy ngay sau khi kết thúc hàm tạo.
+
+`void *arg` : Chính là tham số sẽ được truyền vào hàm khi *thread* khởi tạo và chạy hàm đó.
+
+**Chú ý**: Thread sẽ được chạy ngay sau khi kết thúc tạo hàm.
+
+*Ví dụ:* Tạo *thread* chạy hàm `InLoiChao`, truyền vào tham số `i`:
+
+```c
+rc = pthread_create(&threads[i], NULL, 
+                          InLoiChao, (int *)i);
+```
 
 Nguồn: [Vietjack - Đa luồng trong C++](http://vietjack.com/cplusplus/da_luong_multithread_trong_cplusplus.jsp)
 Ví dụ:
