@@ -1,10 +1,10 @@
-## 7 Days Challenge - Learn C++, OOP, Socket-Client, MultiThreading, QT GUI library
+# 7 Days Challenge - Learn C++, OOP, Socket-Client, MultiThreading, QT GUI library
 
-### Day #1: Kiến thức lập trình hướng đối tượng.
+## Day #1: Kiến thức lập trình hướng đối tượng.
 
 Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính trừu tượng, bao đóng, kế thừa và đa hình. Cụ thể:
 
-**1.1. Tính trừu tượng:** 
+###**1.1. Tính trừu tượng** 
 
 Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
 
@@ -27,7 +27,7 @@ int main() {
 
 ```
 
-**1.2. Tính bao đóng :** 
+###**1.2. Tính bao đóng :** 
 
 Chỉ bên trong lớp mới có quyền truy cập trực tiếp các thông tin private của lớp đó, bên ngoài lớp phải truy cập thông qua Property (public)
 
@@ -53,7 +53,7 @@ int main() {
 }
 ```
 
-**1.3. Tính kế thừa:** 
+###**1.3. Tính kế thừa** 
 
 Đặc tính này cho phép một đối tượng có thể có sẵn các đặc tính mà đối tượng khác đã có thông qua kế thừa. Điều này cho phép các đối tượng chia sẻ hay mở rộng các đặc tính sẵn có mà không phải tiến hành định nghĩa lại. Xem ví dụ dưới đây:
 
@@ -83,7 +83,9 @@ int main() {
 //Outputs "Hi"
 ```
 
-**1.4. Tính đa hình:** Từ **polymorphism** trong tiếng Anh là "having many forms", dịch là "có nhiều hình thức".
+###**1.4. Tính đa hình** 
+
+Từ **polymorphism** trong tiếng Anh là "having many forms", dịch là "có nhiều hình thức".
 Thông thường, đa hình xảy ra khi có sự phân cấp của các lớp, có liên quan đến tính thừa kế.
 
 Đơn giản, đa hình có nghĩa là một chức năng có thể có một số cách thực hiện khác nhau. Thí dụ khi định nghĩa hai đối tượng “hinh_vuong” và “hinh_tron” thì có một phương thức chung là “chu_vi”. Khi gọi phương thức này thì nếu đối tượng là “hinh_vuong” nó sẽ tính theo công thức khác với khi đối tượng là “hinh_tron”.
@@ -155,13 +157,13 @@ Monster! - 80
 ***
 
 
-### Day #2: Đa luồng - Multithreading trong C++
+## Day #2: Đa luồng - Multithreading trong C++
 
 Đa luồng (Multithreading) là một form chuyên dụng của đa nhiệm (multitasking) và một đa nhiệm là tính năng cho phép máy tính của bạn chạy hai hoặc nhiều chương trình đồng thời. Nói chung, có hai kiểu đa nhiệm là: process-based và thread-based tương ứng: dựa trên tiến trình và dựa trên luồng. 
 
 Phần này chúng ta sẽ nói về multithreading trên linux qua **pthread**. Sử dụng **pthead** để tạo xây dựng ứng dụng chat nhiều người dùng.
 
-#### 2.1. Hàm pthread 
+###**2.1. Hàm pthread** 
 
 Dựa theo chức năng mà các API của pthread được chia làm 4 loại:
 
@@ -175,6 +177,26 @@ Dựa theo chức năng mà các API của pthread được chia làm 4 loại:
 Nhưng hàm thuộc cùng 1 loại API ở trên sẽ có tên tương tự nhau.
 
 Ví dụ: pthread_create_xXX, pthread_join; pthread_mutex_XXX, pthread_cond_XXX etc
+
+###**2.2. Cách tạo thread**
+
+Để tạo thread sử dụng pthread, rất đơn giản, ta gọi hàm pthread_create ở bất kì đâu ta muốn gọi.
+
+Ví dụ:
+
+```c
+#include <pthread.h>
+
+       int pthread_create(pthread_t *restrict thread,
+              const pthread_attr_t *restrict attr,
+              void *(*start_routine)(void*), void *restrict arg);
+```
+
+Phân tích: 
+
+
+*Chú ý*: Thread sẽ được chạy ngay sau khi kết thúc hàm tạo, không chờ 
+
 
 Nguồn: [Vietjack - Đa luồng trong C++](http://vietjack.com/cplusplus/da_luong_multithread_trong_cplusplus.jsp)
 Ví dụ:
