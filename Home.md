@@ -8,7 +8,7 @@ Trong lập trình hướng đối tượng(OOP) có 4 tính chất là : Tính 
 
 Việc bạn mô hình hóa thông tin của 1 sinh viên dưới dạng 1 lớp (class) chính là thể hiện tính trừu tượng.
 
-```c
+```c++
 #include <iostream>
 #include <string>
 using namespace std;
@@ -211,8 +211,7 @@ rc = pthread_create(&threads[i], NULL,
                           InLoiChao, (int *)i);
 ```
 
-Nguồn: [Vietjack - Đa luồng trong C++](http://vietjack.com/cplusplus/da_luong_multithread_trong_cplusplus.jsp)
-Ví dụ:
+Ví dụ đầy đủ: Nguồn: [Vietjack - Đa luồng trong C++](http://vietjack.com/cplusplus/da_luong_multithread_trong_cplusplus.jsp)
 
 ```c
 #include <iostream>
