@@ -362,6 +362,11 @@ int MyThread::UnlockMutex(const char *identifier) {
 }
 ```
 
+***
+
+
+## Day #3: Socket trong C++
+
 
 - Đọc tài liệu về multithreading
 - Dựng cấu trúc app:
