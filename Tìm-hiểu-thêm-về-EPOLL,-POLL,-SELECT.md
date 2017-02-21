@@ -1,6 +1,7 @@
 Nguồn tiếnh Anh: http://amsekharkernel.blogspot.com/2013/05/what-is-epoll-epoll-vs-select-call-and.html 
 
 ## EPOLL là gì? Epoll vs Poll vs Select?
+-----------
 
 Ngày này  trong thế giới internet, như số lượng người dùng đang gia tăng từng ngày và để hỗ trợ lượng người sử dụng khổng lồ này, cần có các máy chủ HTTP hiệu quả hơn.
 
@@ -12,14 +13,14 @@ Trong máy chủ hướng sự kiện quan trọng là các máy chủ tập tru
 
 
 ##**EPOLL là gì?**
-===========
+-----------
 
 epoll - I/O event notification facility
 
 Các cơ chế sự kiện Epoll được thiết kế để mở rộng quy mô với số lượng lớn kết nối. (Lớn hơn Select và poll)
 
 ##**Select Vs poll Vs Epoll**
-===========
+-----------
 
 Một trong những vấn đề với `select` và `poll` là trong một lời gọi chúng phải thông báo cho kernel của tất cả các sự kiện liên quan, bao gồm các sự kiện mới. 
 
@@ -30,7 +31,7 @@ Nếu máy chủ ứng dụng của bạn là mạng chuyên sâu (ví dụ, 100
 Tình trạng này thường được gọi là vấn đề `c10k`. Với `select()` hoặc thăm `poll()`, máy chủ mạng của bạn sẽ hầu như không thực hiện bất kỳ điều hữu ích, nhưng lại lãng phí chu kỳ CPU với tải cao.
 
 ##**Vấn đề c10k**
-===========
+-----------
 
 Suppose that there are 10,000 concurrent connections. Typically, only a small number of file descriptors among them, say 10, are ready to read.
 The rest 9,990 file descriptors are copied and scanned for no reason, for every select()/poll() call.
