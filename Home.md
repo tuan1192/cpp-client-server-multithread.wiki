@@ -425,10 +425,14 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
     ```c
     int socket(int domain, int type, int protocol);
     ```
+
 	Trong đó:
-	– domain (af): họ địa chỉ, thường sử dụng là AF_INET: Internet address
-	– type : Kiểu socket (SOCK_STREAM, SOCK_DGRAM)
-	– protocol : giao thức được dùng, default = 0
+
+	– `domain (af)`: họ địa chỉ, thường sử dụng là AF_INET: Internet address
+	
+	– `type` : Kiểu socket (`SOCK_STREAM`, `SOCK_DGRAM`)
+	
+	– `protocol` : giao thức được dùng, default = 0
 
 1. Kết nối socket đến địa chỉ của server bằng hàm `connect()`
 
