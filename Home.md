@@ -532,10 +532,151 @@ Khi lập trình server sử dụng `socket` chúng ta sẽ gặp nhiều trư�
 
 Có nhiều cách để làm xử lý nhiều kết nối đến server cùng lúc. Trên Linux, điều này có thể được thực hiện theo nhiều cách khác nhau như forking, threading, select, poll, epoll..
 
-
-
 **Tài liệu về [select, poll, epoll](https://www.ulduzsoft.com/2014/01/select-poll-epoll-practical-difference-for-system-architects/)**
 
+**Ví dụ sử dụng select() trong C**
+
+ Mỗi client kết nối đến server, nếu được chấp nhận thì server sẽ tạo ra một socket để giao tiếp với client đó đến khi 1 trong 2 bên đóng.
+
+Ta đã biết đến forking server (mỗi khi chấp nhận một connect thì tạo 1 process để xử lý nó), hoặc interactive server (liên tục kiểm tra xem có kết nối không.)
+
+Ở đây ta dùng `select()`, nó sẽ nhìn (watch) trên nhiều file desciptor, (socket cũng là 1 loại file descriptor) để xem có sự kiện nào xảy ra không?
+
+Có 3 loại sự kiện trên 1 file desciptor mà ta có xem xét là : `ready to read`, `ready to write`, `exception`. Ở đây, ta chỉ quan tâm đến `ready to read`, sự kiện có 1 kết nối đến server coi như là một sự kiện ready to read trên server Socket. Ta cần có 1 tập chứa các socket: `struct sockaddr_in clientAddress;`
+
+Chi tiết:
+
+```c
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int main()
+{
+    // Tao server socket
+    int serverSocket =  socket(PF_INET,SOCK_STREAM,0);
+    if (serverSocket == -1)
+    {
+        perror("CREATE SOCKET");
+        exit(0);
+    }
+    // Set reuse option
+    int i = 1;
+    int check = setsockopt(serverSocket,SOL_SOCKET,SO_REUSEADDR,&i,sizeof(int));
+    if (check == -1)
+    {
+        perror("Set reuse");
+    }
+    // Binding to a address
+    struct sockaddr_in serverAddress;
+    serverAddress.sin_family = AF_INET;
+    serverAddress.sin_port = htons(5000);
+    serverAddress.sin_addr.s_addr = INADDR_ANY;
+    // Neu chay trong mang thi phai dung :
+    // serverAddress.sin_addr.s_addr = inet_addr(address);
+    socklen_t len = sizeof(struct sockaddr_in);
+    check = bind(serverSocket,(struct sockaddr*)&serverAddress,len);
+    if (check == -1)
+        {
+            perror("BIND");
+            exit(0);
+        }
+    //Gio ta cho server lang nghe ket noi
+    check = listen(serverSocket,10);
+    if (check == -1)
+    {
+     perror("Listen");
+     exit(1);
+    }
+
+    struct sockaddr_in clientAddress;
+    len = sizeof(struct sockaddr_in);
+    fd_set readfds;
+    fd_set masterfds; // tập readfds để check các socket, 1 tập để lưu lại nhưng thay đổi của tập readfds.
+    FD_ZERO(&masterfds);
+    FD_ZERO(&readfds);
+    FD_SET(serverSocket,&masterfds); // add serverSock vào tập masterfds.
+    int max_fd = serverSocket; 
+    struct timeval timeout;
+    timeout.tv_sec = 90; // Server sẽ lắng nghe trong 90s, nếu tham số timeout = NULL thì select sẽ chạy mãi.
+    timeout.tv_usec = 0;
+    int n_select;
+    do
+    {
+        memcpy(&readfds,&masterfds,sizeof(masterfds)); // Copy masterfds vao readfds để đợi sự kiện
+        n_select = select(max_fd + 1, &readfds,NULL,NULL,&timeout); 
+        // Hàm này sẽ block chương trình đến khi có 1 sự kiên ready to read xảy ra
+        if (n_select < 0)
+        {
+                perror("SELECT");
+                exit(0);
+        }
+        else
+        if (n_select == 0)
+        {
+            printf("Time out\n");
+        }
+        else
+        {
+            for (i = 0; i <= max_fd;i++) // Duyệt tất cả các socket đến max_fd.
+            {
+                if (FD_ISSET(i,&readfds)) // Nếu serverSock có sự kiện ready to read nghĩa là nó có kết nối mới.
+                {
+                 int close_fd = 0; // Kiểm tra xem socket có nên được đóng sau khi xử lý không
+                    if (i == serverSocket)
+                    {                          
+                      int newCon = accept(serverSocket,(struct sockaddr*)&clientAddress,&len); // Chấp nhận kết nối đó
+                      printf("New connection \n");
+
+                      FD_SET(newCon,&masterfds); // Thêm vào masterfds set để check sự kiện.
+                      if (newCon > max_fd ) max_fd = newCon;
+                    }
+                    else
+                    {   // Nhận dữ liệu hoặc sự kiện đóng kết nối từ client
+                        char message[100];
+                        printf("Receive data in socket %d\n",i);
+                        int nrecv = recv(i,message,100,0);
+                        if (nrecv == -1)
+                        {
+                            printf("In socket %d\n",i);
+                            perror("RECEIVE");
+                            close_fd = 1;
+                        }
+                        else
+                        if (nrecv != 0)
+                            {
+                                message[nrecv] =0;
+                                printf("Client say : %s\n",message);
+                                int nsent = send(i,message,strlen(message),0); // Gửi lại cho client.
+                                if (nsent == -1)
+                                {
+                                    printf("In socket %d\n",i);
+                                    perror("SEND");
+                                    close_fd = 1;
+                                }
+                            }
+                            else
+                            {
+                                close_fd = 1;
+                            }
+                    }
+                    if (close_fd == 1) 
+                    {
+                        FD_CLR(i,&masterfds);
+                        close(i);
+                    }
+                }
+            }
+        }
+    }
+    while(1);
+    return 0;
+}
+```
 
 
 ***
