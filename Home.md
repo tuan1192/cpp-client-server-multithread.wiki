@@ -422,6 +422,13 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 **- Các bước thiết lập một socket phía client gồm:**
 
 1. Tạo một socket bằng hàm `socket()`
+    ```c
+    int socket(int domain, int type, int protocol);
+    ```
+	Trong đó:
+	– domain (af): họ địa chỉ, thường sử dụng là AF_INET: Internet address
+	– type : Kiểu socket (SOCK_STREAM, SOCK_DGRAM)
+	– protocol : giao thức được dùng, default = 0
 
 1. Kết nối socket đến địa chỉ của server bằng hàm `connect()`
 
@@ -431,17 +438,17 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 
 **- Các bước thiết lập một socket phía server gồm:**
 
-+ Tạo một socket bằng hàm `socket()`
+1. Tạo một socket bằng hàm `socket()`
 
-+ Gắn `(bind)` `socket` đến địa chỉ của `server` sử dụng hàm `bind()`. Đối với server trên internet địa chỉ bao gồm địa chỉ ip của máy host + số hiệu cổng dịch vụ (port number)
+1. Gắn `(bind)` socket đến địa chỉ của `server` sử dụng hàm `bind()`. Đối với server trên internet địa chỉ bao gồm địa chỉ ip của máy host + số hiệu cổng dịch vụ (port number)
 
-+ Lắng nghe (listen) các kết nối đến từ clients sử dụng hàm `listen()`
+1. Lắng nghe (listen) các kết nối đến từ clients sử dụng hàm `listen()`
 
-+ Chấp nhận các kết nối sử dụng hàm `accept()`. Hàm này sẽ dừng (block) cho đến khi nhận được một client kết nối đến.
+1. Chấp nhận các kết nối sử dụng hàm `accept()`. Hàm này sẽ dừng (block) cho đến khi nhận được một client kết nối đến.
 
-+ Gửi và nhận dữ liệu với `client (hàm read(), write())`
+1. Gửi và nhận dữ liệu với `client (hàm read(), write())`
 
-+ Đóng kết nối bằng hàm `close()`
+1. Đóng kết nối bằng hàm `close()`
 
 Dưới đây là chương trình minh họa lập trình socket TCP sử dụng socket api và pure C. Mã nguồn tham khảo gồm 2 chương trình:
 server.c
