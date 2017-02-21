@@ -389,7 +389,7 @@ Dưới đây là các khái niêm then chốt (key concepts):
 
 *- Socket* là một cổng logic mà một chương trình sử dụng để kết nối với một chương trình khác chạy trên một máy tính khác trên Internet. Chương trình mạng có thể sử dụng nhiều `Socket` cùng một lúc, nhờ đó nhiều chương trình có thể sử dụng Internet cùng một lúc. Chi tiết về các loại `socket` ở phần tiếp theo.
 
-**b.Port là gì ?**
+**b. Port là gì?**
 
 *– Port* xác định duy nhất một quá trình (process) trên một máy trong mạng. Hay nói cách khác là cách mà phân biệt giữa các ứng dụng.
 
@@ -524,6 +524,36 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 
 1. Đóng kết nối bằng hàm `close()` tương tự như ở client.
 
+**Code ví dụ:** https://github.com/tuan1192/Socket
+
+###**3.4. Cơ chế select() trong socket** 
+
+Khi lập trình server sử dụng `socket` chúng ta sẽ gặp nhiều trường phải phải xử lý nhiều kết nối đồng thời, server phải phục vụ được nhiều client cùng một thời điểm.
+
+Có nhiều cách để làm xử lý nhiều kết nối đến server cùng lúc. Trên Linux, điều này có thể được thực hiện theo nhiều cách khác nhau như forking, threading, select, poll, epoll..
+
+
+
+**Tài liệu về [select, poll, epoll](https://www.ulduzsoft.com/2014/01/select-poll-epoll-practical-difference-for-system-architects/)**
+
+
+
+***
+
+
+##Day #4: Ứng dụng chat Client – Server sử dụng C++
+
+###**4.1. Phân tích chức năng**
+
+- Nhiều client chat với nhau thông qua 1 server
+
+- Cho phép gửi file trong khi chat (Tiến trình gửi file không làm block chương trình chat, khi nào gửi
+
+xong file thì báo lên là đã gửi). Người nhận lưu file ở thư mục mặc định.
+
+- Socket yêu cầu sử dụng cơ chế cho phép nhiều kết nối đồng thời. Gợi ý các cơ chế: `select`, `epoll`, `threading`...
+
+- Môi trường: Unix (macOS)
 
 Phần tiếp theo giải thích chi tiết mã nguồn
 - Đọc tài liệu về multithreading
