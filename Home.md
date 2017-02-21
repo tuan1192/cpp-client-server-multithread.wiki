@@ -369,7 +369,7 @@ int MyThread::UnlockMutex(const char *identifier) {
 
 ###**3.1. Mô hình client/server**
 
-####**3.1.1. Giới thiệu
+####**3.1.1. Giới thiệu**
 
 **`Client - Server`** Là mô hình phổ biến cho giao tiếp giữa 2 tiến trình/2 máy, trong đó, tiến trình client kết nối đến tiến trình server để yêu cầu trao đổi dữ liệu.
 
@@ -381,7 +381,7 @@ int MyThread::UnlockMutex(const char *identifier) {
 
 - Các hệ thống (linux, windows) đều cung cấp các hàm hệ thống để thực hiện thiết lập một **`socket`**.
 
-####**3.1.2. Các khái niệm trong Socket
+####**3.1.2. Các khái niệm trong Socket**
 
 Dưới đây là các khái niêm then chốt (key concepts):
 
@@ -422,6 +422,7 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 **- Các bước thiết lập một socket phía client gồm:**
 
 1. Tạo một socket bằng hàm `socket()`
+
     ```c
     int socket(int domain, int type, int protocol);
     ```
@@ -435,6 +436,18 @@ Mô hình lập trình socket TCP giữa 2 tiến trình client và server như 
 	– `protocol` : giao thức được dùng, default = 0
 
 1. Kết nối socket đến địa chỉ của server bằng hàm `connect()`
+
+    ```c
+	int connect(int sockfd, struct sockaddr *serv_addr, int addrlen);
+	```
+	
+	Trong đó:
+	
+	- `sockfd` là socket file descriptor.
+	
+	- `serv_addr` là struct sockaddr chứa port và IP address đích 
+
+	- `addrlen` = sizeof(struct sockaddr).
 
 1. Gửi và nhận dữ liệu: Có một số cách khác nhau, đơn giản nhất là sử dụng các hàm `read()` và `write()` 
 
