@@ -155,9 +155,26 @@ Monster! - 80
 ***
 
 
-### Day #2: Socket và multithreading
+### Day #2: Đa luồng - Multithreading trong C++
 
-Đa luồng (Multithreading) là một form chuyên dụng của đa nhiệm (multitasking) và một đa nhiệm là tính năng cho phép máy tính của bạn chạy hai hoặc nhiều chương trình đồng thời. Nói chung, có hai kiểu đa nhiệm là: process-based và thread-based tương ứng: dựa trên tiến trình và dựa trên luồng.
+Đa luồng (Multithreading) là một form chuyên dụng của đa nhiệm (multitasking) và một đa nhiệm là tính năng cho phép máy tính của bạn chạy hai hoặc nhiều chương trình đồng thời. Nói chung, có hai kiểu đa nhiệm là: process-based và thread-based tương ứng: dựa trên tiến trình và dựa trên luồng. 
+
+Phần này chúng ta sẽ nói về multithreading trên linux qua **pthread**. Sử dụng **pthead** để tạo xây dựng ứng dụng chat nhiều người dùng.
+
+#### 2.1. Hàm pthread 
+
+Dựa theo chức năng mà các API của pthread được chia làm 4 loại:
+
+– Thread management: Là các hàm sử dụng để tạo, hủy, detached, join thread cũng như set/get các thuộc tính của thread nữa.
+
+– Mutexes: Là các hàm sử dụng để tạo, hủy, unlocking, locking mutex (“mutual exclusion” : vùng tranh chấp), cũng như set/get các thuộc tính của mutex.
+
+– Condition variables: Là các hàm để tạo, hủy, đợi hoặc phát tín hiệu dựa trên giá trị của một biến cụ thể.
+
+– Synchronization: Là các hàm dùng để quản lý việc read/write lock và barriers.
+Nhưng hàm thuộc cùng 1 loại API ở trên sẽ có tên tương tự nhau.
+
+Ví dụ: pthread_create_xXX, pthread_join; pthread_mutex_XXX, pthread_cond_XXX etc
 
 Nguồn: [Vietjack - Đa luồng trong C++](http://vietjack.com/cplusplus/da_luong_multithread_trong_cplusplus.jsp)
 Ví dụ:
