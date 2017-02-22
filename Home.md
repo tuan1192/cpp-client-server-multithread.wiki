@@ -700,7 +700,7 @@ xong file thì báo lên là đã gửi). Người nhận lưu file ở thư m�
 
 **4.2.1. Sublime text 3 - Makefile**
 
-![](http://prnt.sc/ebtqrv)
+![](http://image.prntscr.com/image/e4c21357cf2d4b0e82627534776944b4.png)
 
 ####**4.2. Xây dựng server**
 
