@@ -397,7 +397,7 @@ VD: Khi máy bạn chạy nhiều ứng dụng mạng như Yahoo,Firefox, game o
 
 *– Một TCP/IP Socket* gồm một địa chỉ IP kết hợp với một port, giúp xác định duy nhất một tiến trình (process ) trên mạng. Hay nói cách khác Luồng thông tin trên mạng dựa vào IP là để xác định máy một máy trên mạng còn port xác định 1 tiến trình trên 1 máy.
 
-**c.Ứng dụng Client – Server là gì?**
+**c. Ứng dụng Client – Server là gì?**
 
 – Trước tới giờ, các bạn lập trình với mục đích là tạo ra được một ứng dụng. Nhưng ứng dụng đó chỉ hoạt động độc lập 1 mình riêng lẽ. Mục tiêu lập trình mạng sẽ đưa ra những ứng dụng dạng Client – Server. Tức là sẽ có 2 loại ứng dụng chính đó là Client và Server.
 
@@ -698,7 +698,29 @@ int main()
 
 **4.2.1. Sublime text 3 - Makefile**
 
+Sublime Text là một phần mền soạn thảo code đang được rất nhiều nhà lập trình viên sử dụng bởi các tính năng cũng như hiệu năng mà nó mang lại. Không những nó vừa nhẹ, vừa gọn, vừa nhanh mà nó còn hỗ trợ rất nhiệu như plugins, snippets, code auto complete, highlight beautiful, tùy biến giao diện, phím tắt, và rất nhiều thứ khác nữa.
+
 ![](http://image.prntscr.com/image/e4c21357cf2d4b0e82627534776944b4.png)
+
+**Makefile**
+
+<ảnh code makefile>
+
+Khác với các IDE như Code Block, Eclipse, NetBean... **Sublimetext** cơ bản chỉ là 1 trình soạn thảo, nó không tích hợp sẵn các công cụ biên dịch. Vì vậy với các project phức tạp, cần có một kịch bản biên dịch có thể lập trình được, đó chính là **Makefile**.
+
+*Tiện ích Make*
+
+Trong Linux OS có 1 công cụ là make. Đây là một tiện ích rất hay giúp chúng ta đưa ra kịch bản cho việc biên dịch và thực thi một project.
+
+Sử dụng Terminal (Ctrl+ Alt+ T) và gõ make
+
+bichkhe@Galore:~$ make
+
+Sau khi gõ lệnh make, công cụ sẽ tìm ở thư mục hiện tại 1 file tên là Makefile (makefile). Và thực thi những lệnh trong file này.
+
+Chúng ta sẽ lấy ví dụ sử dụng make file để biên dịch code phần server của ứng dụng:
+
+<cấu trúc thư mục: tree -L 2>
 
 ####**4.2. Xây dựng server**
 
