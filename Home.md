@@ -724,9 +724,7 @@ Day #3: 15/02
 Day #4: 16/02
 - Gửi file, nhận file
 - Code giao diện app
-    - Thực tế: Tìm được code chat multi client and multithread
     - Đọc hiểu code, code lại cho đúng
-    - Xác định hướng: Code giao diện base trên đống code này: Ngày mai sẽ code giao diện!
 
 Day #5: 17/02
 - Code giao diện: đọc tài liệu trên http://doc.qt.io/
