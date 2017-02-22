@@ -696,6 +696,15 @@ xong file thì báo lên là đã gửi). Người nhận lưu file ở thư m�
 
 - Môi trường: Unix (macOS)
 
+####**4.2. Công cụ - môi trường phát triển**
+
+**4.2.1. Sublime text 3 -  
+
+####**4.2. Xây dựng server**
+
+Cấu trúc code server:
+
+![](http://image.prntscr.com/image/04e42f3bd59242e0ab2047a4e321a96f.png) 
 Phần tiếp theo giải thích chi tiết mã nguồn
 - Đọc tài liệu về multithreading
 - Dựng cấu trúc app:
