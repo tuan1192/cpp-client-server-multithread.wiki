@@ -688,9 +688,7 @@ int main()
 
 - Nhiều client chat với nhau thông qua 1 server
 
-- Cho phép gửi file trong khi chat (Tiến trình gửi file không làm block chương trình chat, khi nào gửi
-
-xong file thì báo lên là đã gửi). Người nhận lưu file ở thư mục mặc định.
+- Cho phép gửi file trong khi chat (Tiến trình gửi file không làm block chương trình chat, khi nào gửi xong file thì báo lên là đã gửi). Người nhận lưu file ở thư mục mặc định.
 
 - Socket yêu cầu sử dụng cơ chế cho phép nhiều kết nối đồng thời. Gợi ý các cơ chế: `select`, `epoll`, `threading`...
 
