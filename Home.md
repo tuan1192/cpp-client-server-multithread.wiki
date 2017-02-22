@@ -698,7 +698,9 @@ xong file thì báo lên là đã gửi). Người nhận lưu file ở thư m�
 
 ####**4.2. Công cụ - môi trường phát triển**
 
-**4.2.1. Sublime text 3 -  
+**4.2.1. Sublime text 3 - Makefile**
+
+![](http://prnt.sc/ebtqrv)
 
 ####**4.2. Xây dựng server**
 
