@@ -712,9 +712,11 @@ Khác với các IDE như Code Block, Eclipse, NetBean... **Sublimetext** cơ b�
 
 Trong Linux OS có 1 công cụ là make. Đây là một tiện ích rất hay giúp chúng ta đưa ra kịch bản cho việc biên dịch và thực thi một project.
 
-Sử dụng Terminal (Ctrl+ Alt+ T) và gõ make
+Sử dụng Terminal và gõ make
 
-bichkhe@Galore:~$ make
+```c
+Nguyens-iMac:~ tuannd$ make
+```
 
 Sau khi gõ lệnh make, công cụ sẽ tìm ở thư mục hiện tại 1 file tên là Makefile (makefile). Và thực thi những lệnh trong file này.
 
