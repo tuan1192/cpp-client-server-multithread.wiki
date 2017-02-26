@@ -694,7 +694,7 @@ int main()
 
 - Môi trường: Unix (macOS)
 
-####**4.2. Công cụ - môi trường phát triển**
+###**4.2. Công cụ - môi trường phát triển**
 
 **4.2.1. Sublime text 3 - Makefile**
 
@@ -703,8 +703,6 @@ Sublime Text là một phần mền soạn thảo code đang được rất nhi�
 ![](http://image.prntscr.com/image/e4c21357cf2d4b0e82627534776944b4.png)
 
 **Makefile**
-
-<ảnh code makefile>
 
 Khác với các IDE như Code Block, Eclipse, NetBean... **Sublimetext** cơ bản chỉ là 1 trình soạn thảo, nó không tích hợp sẵn các công cụ biên dịch. Vì vậy với các project phức tạp, cần có một kịch bản biên dịch có thể lập trình được, đó chính là **Makefile**.
 
@@ -720,15 +718,115 @@ Nguyens-iMac:~ tuannd$ make
 
 Sau khi gõ lệnh make, công cụ sẽ tìm ở thư mục hiện tại 1 file tên là Makefile (makefile). Và thực thi những lệnh trong file này.
 
-Chúng ta sẽ lấy ví dụ sử dụng make file để biên dịch code phần server của ứng dụng:
+![Code Makefile, đặt cùng thư mục với main()](http://image.prntscr.com/image/eb45a24397174e4f93c9210cc29b14a3.png)
 
-<cấu trúc thư mục: tree -L 2>
+###**4.3. Xây dựng server**
 
-####**4.2. Xây dựng server**
+Tài liệu: https://github.com/rbaron/multichat
 
 Cấu trúc code server:
 
 ![](http://image.prntscr.com/image/04e42f3bd59242e0ab2047a4e321a96f.png) 
+
+**Nguyên lý cơ bản:** Phần server sử dụng `socket` và `pthread` để xử lý các kết nối đến từ client. Chúng ta dùng một vòng lặp chính để liên tục lắng nghe các kết nối mới. Khi có một kết nối mới từ `client`, một `thread` được tạo ra để nhận tin nhắn từ `client` này vào gửi nó đến các client khác. Để đơn giản, tin nhắn mới sẽ được gửi tất các client đang kết nối đến server bằng hàm `SendToAll()`.
+
+**Vòng lặp chính trong `server.cpp`:**
+
+```c
+void Server::AcceptAndDispatch() {
+  
+  Client *c;
+  MyThread *t;
+
+  socklen_t cliSize = sizeof(sockaddr_in);
+
+  while(1) {
+
+    c = new Client();
+    t = new MyThread();
+
+    //accept(): Block until a new connection arrives.
+    c->sock = accept(serverSock, (struct sockaddr *) &clientAddr, &cliSize);
+
+	  if(c->sock < 0) {
+	    cerr << "Error on accept";
+	  }
+	  else {
+	    t->Create((void *) Server::HandleClient, c);
+	  }
+  }
+}
+```
+
+Hàm `accept()` sẽ chờ, khi có kết nối mới đến, và được chấp nhận. Lúc này một thread mới sẽ được tạo ra để thực hiện hàm `HandleClient()`.
+
+```c
+t->Create((void *) Server::HandleClient, c);
+```
+
+**Xử lý kết nối từ client `HandleClient()` và cơ chế lock sử dụng `mutex`:**
+
+Các bước xử lý khi 1 client mới đến:
+ 
+ +  
+
+```c
+void *Server::HandleClient(void *args) {
+
+  Client *c = (Client *) args;
+  char buffer[256-25], message[256];
+  int index;
+  int n;
+
+  //Add client in Static clients <vector>
+  MyThread::LockMutex((const char *) c->name);
+  
+    //Before adding the new client, calculate its id. (Now we have the lock)
+    c->SetId(Server::clients.size());
+    sprintf(buffer, "Client n.%d", c->id);
+    c->SetName(buffer);
+    cout << "Adding client with id: " << c->id << endl;
+    Server::clients.push_back(*c);
+
+  MyThread::UnlockMutex((const char *) c->name);
+
+  while(1) {
+    memset(buffer, 0, sizeof buffer);
+    n = recv(c->sock, buffer, sizeof buffer, 0);
+
+    //Client disconnected?
+    if(n == 0) {
+      cout << "Client " << c->name << " diconnected" << endl;
+      close(c->sock);
+      
+      //Remove client in Static clients <vector> (Critical section!)
+      MyThread::LockMutex((const char *) c->name);
+
+        index = Server::FindClientIndex(c);
+        cout << "Erasing user in position " << index << " whose name id is: " 
+	  << Server::clients[index].id << endl;
+        Server::clients.erase(Server::clients.begin() + index);
+
+      MyThread::UnlockMutex((const char *) c->name);
+
+      break;
+    }
+    else if(n < 0) {
+      cerr << "Error while receiving message from client: " << c->name << endl;
+    }
+    else {
+      //Message received. Send to all clients.
+      snprintf(message, sizeof message, "<%s>: %s", c->name, buffer); 
+      cout << "Will send to all: " << message << endl;
+      Server::SendToAll(message);
+    }
+  }
+
+  //End thread
+  return NULL;
+}
+```
+
 Phần tiếp theo giải thích chi tiết mã nguồn
 - Đọc tài liệu về multithreading
 - Dựng cấu trúc app:
