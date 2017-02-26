@@ -768,7 +768,13 @@ t->Create((void *) Server::HandleClient, c);
 
 Các bước xử lý khi 1 client mới đến:
  
- +  
++ Lock mutex 
++ Thêm client vào list client, với id của client 
++ Unlock mutex
++ Nhận tin nhắn từ client. Trong lúc nhận, nếu client ngắt kết nối thì xóa client này khỏi list client. Dùng cơ chế lock như khi thêm vào list.
++ Gửi tin nhắn đó đến tất cả client khác bằng hàm `SendToAll()`
+
+Cụ thể: 
 
 ```c
 void *Server::HandleClient(void *args) {
@@ -827,41 +833,344 @@ void *Server::HandleClient(void *args) {
 }
 ```
 
-Phần tiếp theo giải thích chi tiết mã nguồn
-- Đọc tài liệu về multithreading
-- Dựng cấu trúc app:
-    - Server: quản lý các rooms
-    - Client joint vào room và chát trên đó
-    - Gửi file: ——
-- Viết demo 1 app multitheading
-- Học hết các bài trên sololearn
+**Hàm gửi đến tất cả các client trong list đang kết nối đến server:**
 
-Day #3: 15/02 
-- Hoàn thiện cấu trúc app và các tài liệu: Mô hình, module
-- Tạo project git
-- code server
-- demo gửi nhận tin trên console
-    - Thực tế: Học hết sololearn và đã nhận chứng chỉ ngày 15/2
+Hàm này sẽ lock thread cho đến khi tin nhắn được gửi đến cho tất cả các client.
 
-Day #4: 16/02
-- Gửi file, nhận file
-- Code giao diện app
-    - Đọc hiểu code, code lại cho đúng
+```c
+void Server::SendToAll(char *message) {
+  int n;
+  //Acquire the lock
+  MyThread::LockMutex("'SendToAll()'");
+ 
+    for(size_t i=0; i<clients.size(); i++) {
+      n = send(Server::clients[i].sock, message, strlen(message), 0);
+      cout << n << " bytes sent." << endl;
+    }
+   
+  //Release the lock  
+  MyThread::UnlockMutex("'SendToAll()'");
+}
+```
 
-Day #5: 17/02
-- Code giao diện: đọc tài liệu trên http://doc.qt.io/
-- Chạy demo
-    - Thực tế:
-        -  Giao diện đã kết nối thành công với server
-        - Tìm hiểu make file: Cái này có thể cho vào báo cáo.
-        - Cho vào báo cáo phần các ví dụ thread
+**Biên dịch và chạy Server**
 
-Day #6: 18/02
-- Test, tinh chỉnh, viết tài liệu
-    - Làm phần gửi file
-    - Kết nối với qt để chát được.
+Biên dịch sử dụng `Makefile`, chúng ta chạy lệnh `make` (Từ thư mục chưa Makefile):
 
-Day #7: 19/02
-- Dự trữ
-- Test, hoàn thiện tài liệu
-Day #8: 20/02 :Submit, push code, viết tài liệu trên git.
+```c
+Nguyens-iMac:Server tuannd$ make
+```
+
+Sau khi biên dịch, trong thư mục `bin` sẽ có ứng dụng `chat`, khởi động ứng dụng bằng `./bin/chat`
+
+Kết quả:
+
+```c
+Nguyens-iMac:Server tuannd$ ./bin/chat
+Starting server at host 127.0.0.1 and port 30696!
+Mutex initialized.
+Waiting for client...
+``` 
+Phần tiếp theo chúng ta sẽ tìm hiểu về Client viết trên thư viện QT, kết nối đến Server đang chạy này.
+
+##**Day #5. QT C++ - Lập trình GUI cho ứng dụng chat**
+
+###**5.1. Giới thiệu về QT***
+
+Các đặc điểm của QT:
+
+1. Đa nền tảng Qt có thể chạy trên mọi hệ điều hành như Linux, Windows, Mac
+1. Các trình editor thân thiện và dễ sử dụng.
+1. Hỗ trợ vim editor ( vim editor là một advance editor và có thể lập trình được các key, và xài hotkey rất nhanh ).
+1. Sử dụng miễn phí: chúng ta không phải trả bất cứ một phí nào để download và sử dụng nó.
+
+Giao diện thiết kế GUI của QT creator:
+
+![QT Creator](http://image.prntscr.com/image/6cb5850e9dc74d9fb7461ac255f564c2.png)
+
+###**5.2. Thư viện `QTcpSocket` kết nối đến server***
+
+Nguồn tham khảo: http://doc.qt.io/qt-5/QTcpSocket.html
+
+Để có thể sử dụng được `QTcpSocket` chúng ta cần thêm `qmake` trong cấu hình của project QT:
+
+```c
+QT += network
+```
+
+![](http://image.prntscr.com/image/693c8b10d6f54e049f105b840c1fc802.png)
+
+Bắt đầu một kết nối sử dụng QTcpSocket:
+
+```c
+void SocketTest::Test()
+{
+    socket = new QTcpSocket(this);
+    qDebug() << "Connecting,..";
+    socket->connectToHost(host, port);
+}
+```
+
+Thông số `host` và `port` sẽ được lấy từ text box trên giao diện. Hiện tại server đang chờ kết nối ở cổng `30696`.
+
+###**5.3. Luồng xử lý chính của app chat client GUI***
+
+1. Kết nối đến server bằng cách nhập thôn tin host và port, sau đó bấm kết nối.
+1. Đọc các thông tin server trả về, hiển thị giao diện
+1. Gửi tin nhắn đến server
+1. Phần gửi file: Chọn file trên giao diện, gửi file. Nhận file, lưu vào thư mục.
+
+2 class chính của ứng dụng: 
+
+**Class xử lý kết nối sockettest.cpp:** Kết nối, nhận và gửi tin lên server
+
+```c
+// SocketTest.cpp
+
+#include "sockettest.h"
+#include "mainwindow.h"
+#include <QTextCodec>
+
+SocketTest::SocketTest(QObject *parent) :
+    QObject(parent)
+{
+}
+
+void SocketTest::setHostPort(QString iHost, int iPort ){
+    host = iHost;
+    port = iPort;
+}
+
+void SocketTest::Test()
+{
+    socket = new QTcpSocket(this);
+    connect(socket, SIGNAL(connected()), this, SLOT(connected()));
+    connect(socket, SIGNAL(readyRead()), this, SLOT(readyRead()));
+    connect(socket, SIGNAL(bytesWritten(qint64)), this, SLOT(bytesWritten(qint64)));
+
+    qDebug() << "Connecting,..";
+    socket->connectToHost(host, port);
+
+}
+
+void SocketTest::sendMessage(const char *data){
+     socket->write(data);
+}
+
+void SocketTest::connected()
+{
+    qDebug() << "Connected!";
+    readyUpdateStatus(1);
+    socket->write("You already joined this chat box!!");
+}
+
+void SocketTest::disconnected()
+{
+    qDebug() << "Disconnected!";
+}
+
+void SocketTest::bytesWritten(qint64 bytes)
+{
+    qDebug() << "We wrote: " << bytes;
+}
+
+void SocketTest::readyRead()
+{
+    qDebug() << "Reading...";
+    QString message = socket->readAll();
+    qDebug() << message;
+    readyUpdateUI(message);
+}
+
+void SocketTest::readyUpdateUI(QString mess)
+{
+    emit signalUpdateUI(mess);
+}
+// Update stutus connection
+void SocketTest::readyUpdateStatus(int st)
+{
+    emit signalUpdateStatus(st);
+}
+
+```
+
+**Class xử lý hiển thị trên giao diện:** Nhận tín hiệu từ class `sockettest.cpp` hiển thị trên giao diện. Nhận thông tin người dùng nhập vào và gửi đi.
+
+```c
+
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "sockettest.h"
+#include <QtDebug>
+#include <QDir>
+#include <QFileDialog>
+
+QStringListModel *model;
+QStringList listMessage;
+SocketTest mTest;
+int connectionStatus = 0;
+
+MainWindow::MainWindow(QWidget *parent) :
+    QMainWindow(parent),
+    ui(new Ui::MainWindow)
+{
+    ui->setupUi(this);
+    model = new QStringListModel(this);
+    listMessage << "Welcome to my chat app!";
+    listMessage.append("All messages will be shown here...\n");
+    model->setStringList(listMessage);
+    ui->listMessage->setModel(model);
+    ui->listMessage->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    // connect to Socket, get message...
+    connect(&mTest, SIGNAL(signalUpdateUI(QString)), this, SLOT(updateListMessage(QString)));
+
+    // connect to Socket, get connection status
+    connect(&mTest, SIGNAL(signalUpdateStatus(int)), this, SLOT(updateConnectionStatus(int)));
+}
+
+MainWindow::~MainWindow()
+{
+    delete ui;
+}
+
+//Handle when click connectButton
+void MainWindow::on_connectButton_clicked()
+{
+    QString s = ui->textHost->toPlainText() + " - " + ui->textPort->toPlainText();
+    qDebug() << s;
+    mTest.setHostPort(ui->textHost->toPlainText(),ui->textPort->toPlainText().toInt());
+    mTest.Test();
+}
+
+// Handle when click sendButton
+void MainWindow::on_sendButton_clicked()
+{
+    // Check connection status
+    if (connectionStatus == 1) {
+        QString mes = ui->yourMessage->toPlainText();
+        mTest.sendMessage(mes.toUtf8());
+        ui->yourMessage->clear();
+    } else if (connectionStatus == 0){
+        updateListMessage("Please Click on Connect button...");
+    } else {
+        updateListMessage("Something when wrong :( ");
+    }
+}
+
+// Handle addFileButton
+void MainWindow::on_addFileButton_clicked()
+{
+    QString pathFile =  openFile();
+    if (pathFile != NULL)
+    {
+        ui->yourMessage->setText(pathFile);
+    } else {
+        updateListMessage("Can't get your file!");
+    }
+
+}
+
+
+// Update list message on UI
+void MainWindow::updateListMessage(QString message)
+{
+    listMessage.append(message);
+    model->setStringList(listMessage);
+    ui->listMessage->setModel(model);
+}
+
+// Update Connection status on button
+void MainWindow::updateConnectionStatus(int status)
+{
+    QPalette pal = ui->connectButton->palette();
+    ui->connectButton->setAutoFillBackground(true);
+    // Disconnected
+    if (status == 0) {
+        connectionStatus = 0;
+        pal.setColor(QPalette::Button, Qt::gray);
+        ui->connectButton->setPalette(pal);
+        ui->connectButton->setText("Disconnected!");
+    }
+    // Connected
+    if (status == 1) {
+        connectionStatus = 1;
+        pal.setColor(QPalette::Button, Qt::green);
+        ui->connectButton->setPalette(pal);
+        ui->connectButton->setText("Connected!");
+        ui->connectButton->setDisabled(true);
+    }
+    // Error
+    if (status == 2) {
+        connectionStatus = 2;
+        pal.setColor(QPalette::Button, Qt::yellow);
+        ui->connectButton->setPalette(pal);
+        ui->connectButton->setText("Error!");
+    }
+}
+
+// Choice file, get path file
+
+QString MainWindow::openFile()
+{
+    QString filename =  QFileDialog::getOpenFileName(
+          this,
+          "Open Document",
+          QDir::currentPath(),
+          "All files (*.*) ;; Document files (*.doc *.rtf);; PNG files (*.png)");
+
+    if( !filename.isNull() )
+    {
+      qDebug() << "selected file path : " << filename.toUtf8();
+      return filename;
+    }
+    return NULL;
+}
+
+
+``` 
+
+##**Day #6: Tìm hiểu thêm Cơ chế hoạt động của Signal và Slot**
+
+Nguồn: http://phocode.com/qt-5-c/qt-5-c-co-che-hoat-dong-cua-signal-va-slot/
+
+Trong lập trình GUI thì có một thứ rất quan trọng đó là sự kiện (event), khi một sự kiện nào đó xảy ra thì sẽ có các đối tượng xử lý sự kiện đó. Chẳng hạn như khi click vào nút X trên góc cửa sổ thì thoát chương trình. Qt xử lý sự kiện bằng cách tạo ra Signal và Slot. Trong một số bài trước chúng ta đã tìm hiểu sơ qua về cơ chế này, trong bài này chúng ta sẽ tìm hiểu kỹ hơn.
+
+###**6.1. Signal**
+
+Signal tiếng Việt có nghĩa là tín hiệu. Trong Qt, khi một sự kiện nào đó xảy ra, một signal sẽ được phát đi giống như đài truyền hình phát sóng vậy, thực ra nó chỉ là một phương thức của một lớp nhưng không có phần thân hàm {}. Các lớp Widget có sẵn trong Qt có rất nhiều signal được định nghĩa sẵn, và chúng ta cũng có thể viết các signal riêng cho các lớp của chúng ta. Signal không có kiểu trả về, kiểu trả về của signal luôn luôn là void.
+
+###**6.2. Slot**
+
+Slot chẳng qua cũng là một phương thức bình thường của một lớp, các phương thức này sẽ được gọi khi có một signal nào đó được phát đi. Cũng giống như signal, các lớp Widget trong Qt cũng có sẵn rất nhiều slot và chúng ta cũng có thể viết slot cho lớp của riêng chúng ta.
+
+###**6.3.Connect**
+
+Signal và slot được kết nối qua từng đối tượng (chứ không phải qua từng lớp như nhiều bạn vẫn nghĩ). Tức là chúng ta chỉ có kết nối đối tượng này với đối tượng kia chứ không kết nối lớp này với lớp kia, giả sử chúng ta có đối tượng object1, object2 thuộc lớp A và object3 thuộc lớp B thì chúng ta chỉ có thể kết nối object1->object2, object1->object3 hoặc object3->object2 chứ không kết nối lớp A đến lớp B.
+
+Khi kết nối như vậy thì một đối tượng sẽ làm vai trò phát signal, một đối tượng sẽ nhận signal. Đối tượng phát signal có thể phát các signal và cứ mỗi lần phát như vậy thì đối tượng nhận signal tương ứng sẽ thực thi slot của đối tượng đó.
+
+Một signal có thể kết nối đến nhiều slot và một slot có thể kết nối đến nhiều signal.
+
+Slot sẽ được gọi khi có signal tương ứng được phát ra, nhưng vì slot cũng là một phương thức bình thường như bao phương thức khác nên chúng ta cũng có thể gọi chúng như gọi phương thức bình thường vậy.
+
+Tham số của signal phải ít hơn hoặc bằng tham số của slot. Khi một signal được phát đi, nó sẽ mang theo dữ liệu là các tham số của nó, và slot nhận signal này sẽ nhận các tham số đó thông qua tham số của nó. Thứ tự các tham số của signal và slot phải giống nhau, chẳng hạn như signal gửi 1 int, sau đó là 1 string thì slot cũng phải nhận 1 int rồi mới tới string.
+
+Một signal cũng có thể kết nối đến một signal khác, tức là như thế sẽ phát ra 2 signal.
+
+![Minh họa signal và slot](https://i0.wp.com/doc.qt.io/qt-4.8/images/abstract-connections.png)
+
+Trong Project chat client, chúng ta sử dụng signal và slot khi update danh sách tin nhắn realtime.
+
+Bất kì khi nào có tin nhắn mới, sẽ có signal `signalUpdateUI()` để yêu cầu update lại list message: hàm `updateListMessage()` trong `mainwindow.cpp`.
+
+##**Day #7: Tổng kết**
+
+Sau khi tìm hiểu và xây dựng ứng dụng chat, các kiến thức học được: 
+
+- C++: 4 tính chất cơ bản của hướng đối tượng: Trừu tượng, Kế thừa, Bao đóng, Đa hình. `Makefile` trên Linux
+
+- Socket: Cơ chế hoạt động, kết nối
+
+- Multithreading: cơ chế lock mutex
+
+- QT: Slot, Signal, connect để xử lý các event trên GUI.
